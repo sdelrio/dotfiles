@@ -6,12 +6,27 @@
   "ignoreDeps": [
     "terraform@1.15.8"
   ],
+  "devbox": {
+    "managerFilePatterns": [
+      "/(^|/)devbox\\.json$/",
+      "/\\.local/share/devbox/global/[^/]+/devbox\\.json$/"
+    ]
+  },
   "packageRules": [
     {
       "enabled": false,
       "matchPackageNames": [
         "/@latest/"
       ]
+    },
+    {
+      "matchManagers": [
+        "devbox"
+      ],
+      "matchFileNames": [
+        ".local/share/devbox/global/**"
+      ],
+      "groupName": "devbox global packages"
     }
   ]
 }
